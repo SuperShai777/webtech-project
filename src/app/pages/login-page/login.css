@@ -1,0 +1,77 @@
+.login-container {
+  width: 500px;
+  height: 550px;
+  margin: 80px auto;
+  padding: 25px;
+  background: #ffffff;
+  border-radius: 10px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+}
+
+.login-title {
+  text-align: center;
+  font-size: 26px;
+  margin-bottom: 25px;
+}
+
+.role-switch {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.role-switch button {
+  flex: 1;
+  padding: 10px;
+  background: #eaeaea;
+  border: none;
+  cursor: pointer;
+  border-radius: 6px;
+  font-weight: 600;
+}
+
+.role-switch button.active {
+  background: #48CAE4;
+  color: white;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+input {
+  padding: 10px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+}
+
+.login-btn {
+  padding: 12px;
+  margin-top: 20px;
+  background: #48CAE4;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.signup-link {
+  margin-top: 14px;
+  text-align: center;
+  font-size: 14px;
+}
+
+.signup-link a {
+  color: #48CAE4;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.dummy-account {
+  margin-top: 20px;
+  text-align: center;
+  font-size: 14px;
+  background: #ccc;
+}

@@ -1,0 +1,158 @@
+<div class="create-bar">
+  <button class="back-btn" (click)="goBack()">← Back</button>
+</div>
+
+<div class="create-container">
+  <h2 class="page-title">Create New Event</h2>
+
+  <form>
+    <!-- EVENT TITLE -->
+    <label>Event Title</label>
+    <input type="text" [(ngModel)]="event.title" name="title" placeholder="Event title" />
+
+    <!-- DATE & TIME -->
+    <div class="row">
+      <div class="col">
+        <label>Date</label>
+        <input type="date" [(ngModel)]="event.date" name="date" />
+      </div>
+      <div class="col">
+        <label>Time</label>
+        <input type="time" [(ngModel)]="event.time" name="time" />
+      </div>
+    </div>
+
+    <!-- DESCRIPTION -->
+    <label>Description</label>
+    <textarea
+      rows="4"
+      [(ngModel)]="event.description"
+      name="description"
+      placeholder="Event description"
+    ></textarea>
+
+    <!-- IMAGE -->
+    <label>Event Image</label>
+    <input type="file" (change)="onImageSelected($event)" />
+    <img *ngIf="previewImage" [src]="previewImage" class="image-preview" />
+
+    <!-- LOCATION (fixed, read-only visually) -->
+    <label>Location</label>
+    <div class="location-box">Grand Event Hall – Jakarta</div>
+
+    <!-- AREA: Balcony -->
+    <div class="area-box">
+      <h3 class="area-title">Balcony</h3>
+
+      <label>Max Seats (Balcony)</label>
+      <input
+        type="number"
+        [(ngModel)]="event.areas[0].maxSeats"
+        name="balconyMaxSeats"
+        min="1"
+        placeholder="e.g. 200"
+      />
+
+      <h4 class="section-sub">Ticket Categories - Balcony</h4>
+      <div class="ticket-list">
+        <div class="ticket-item" *ngFor="let t of event.areas[0].tickets; let i = index">
+          <input
+            class="ticket-name"
+            type="text"
+            [(ngModel)]="event.areas[0].tickets[i].name"
+            name="balconyTicketName{{ i }}"
+            placeholder="Category name"
+          />
+          <input
+            class="ticket-price"
+            type="number"
+            [(ngModel)]="event.areas[0].tickets[i].price"
+            name="balconyTicketPrice{{ i }}"
+            placeholder="Price"
+          />
+          <input
+            class="ticket-seats"
+            type="number"
+            [(ngModel)]="event.areas[0].tickets[i].seats"
+            name="balconyTicketSeats{{ i }}"
+            placeholder="Seats"
+          />
+          <button type="button" class="delete-ticket" (click)="removeTicket(0, i)">X</button>
+        </div>
+      </div>
+
+      <button type="button" class="add-ticket-btn" (click)="addTicket(0)">
+        + Add Balcony Ticket
+      </button>
+    </div>
+
+    <!-- AREA: Lower -->
+    <div class="area-box">
+      <h3 class="area-title">Lower</h3>
+
+      <label>Max Seats (Lower)</label>
+      <input
+        type="number"
+        [(ngModel)]="event.areas[1].maxSeats"
+        name="lowerMaxSeats"
+        min="1"
+        placeholder="e.g. 300"
+      />
+
+      <h4 class="section-sub">Ticket Categories - Lower</h4>
+      <div class="ticket-list">
+        <div class="ticket-item" *ngFor="let t of event.areas[1].tickets; let i = index">
+          <input
+            class="ticket-name"
+            type="text"
+            [(ngModel)]="event.areas[1].tickets[i].name"
+            name="lowerTicketName{{ i }}"
+            placeholder="Category name"
+          />
+          <input
+            class="ticket-price"
+            type="number"
+            [(ngModel)]="event.areas[1].tickets[i].price"
+            name="lowerTicketPrice{{ i }}"
+            placeholder="Price"
+          />
+          <input
+            class="ticket-seats"
+            type="number"
+            [(ngModel)]="event.areas[1].tickets[i].seats"
+            name="lowerTicketSeats{{ i }}"
+            placeholder="Seats"
+          />
+          <button type="button" class="delete-ticket" (click)="removeTicket(1, i)">X</button>
+        </div>
+      </div>
+
+      <button type="button" class="add-ticket-btn" (click)="addTicket(1)">
+        + Add Lower Ticket
+      </button>
+    </div>
+
+    <!-- DISCOUNT (optional) -->
+    <h3 class="section-title">Discount Codes (10% fixed)</h3>
+
+    <div class="discount-row">
+      <input
+        type="text"
+        placeholder="Enter discount code"
+        [(ngModel)]="discountCode"
+        name="discountCode"
+      />
+      <button type="button" class="add-discount-btn" (click)="addDiscount()">Add</button>
+    </div>
+
+    <ul class="discount-list">
+      <li *ngFor="let d of event.discounts; let i = index">
+        {{ d.code }} (10%)
+        <button type="button" class="delete-discount" (click)="removeDiscount(i)">X</button>
+      </li>
+    </ul>
+
+    <!-- SAVE BUTTON -->
+    <button type="button" class="save-btn" (click)="saveEvent()">Create Event</button>
+  </form>
+</div>

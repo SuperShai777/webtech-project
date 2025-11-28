@@ -1,0 +1,33 @@
+<div class="register-container">
+  <h2 class="page-title">Organizer Registration</h2>
+  <p class="subtitle">Please fill in the form below to apply as an Event Organizer.</p>
+
+  <form>
+    <label>Full Name</label>
+    <input type="text" [(ngModel)]="name" name="name" placeholder="Your full name" />
+
+    <label>Email</label>
+    <input type="email" [(ngModel)]="email" name="email" placeholder="Your email address" />
+
+    <label>Phone Number</label>
+    <input type="text" [(ngModel)]="phone" name="phone" placeholder="08xxxxxxxxxx" />
+
+    <label>Organization Name (optional)</label>
+    <input
+      type="text"
+      [(ngModel)]="organization"
+      name="organization"
+      placeholder="Your organization name"
+    />
+
+    <label>Why do you want to become an Organizer?</label>
+    <textarea
+      [(ngModel)]="description"
+      name="description"
+      rows="4"
+      placeholder="Tell us more..."
+    ></textarea>
+
+    <button type="button" class="submit-btn" (click)="submitForm()">Submit Application</button>
+  </form>
+</div>

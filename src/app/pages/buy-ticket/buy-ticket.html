@@ -1,0 +1,110 @@
+<!-- buy-ticket.html -->
+<div class="buy-container" *ngIf="event; else notFound">
+  <div class="top-row">
+    <button class="back-btn" (click)="goBack()">← Back</button>
+    <h2 class="page-title">{{ event.title }}</h2>
+  </div>
+
+  <div class="event-summary">
+    <img [src]="event.image" class="event-thumb" *ngIf="event.image" />
+    <div class="event-meta">
+      <p class="event-date"><strong>Date:</strong> {{ event.date }} at {{ event.time }}</p>
+      <p class="event-location"><strong>Location:</strong> {{ event.location }}</p>
+      <p class="event-desc">{{ event.description }}</p>
+    </div>
+  </div>
+
+  <div class="areas">
+    <div class="area-card" *ngFor="let area of event.areas; let aIdx = index">
+      <div class="area-header">
+        <h3 class="area-title">{{ area.name }}</h3>
+        <div class="area-available">Available seats: {{ areaAvailableSeats(aIdx) }}</div>
+      </div>
+
+      <div class="ticket-row" *ngFor="let t of area.tickets; let tIdx = index">
+        <div class="ticket-info">
+          <div class="ticket-name">{{ t.name }}</div>
+          <div class="ticket-price">Rp {{ formatNumber(t.price) }}</div>
+          <div class="ticket-remaining">Remaining: {{ t.seats }}</div>
+        </div>
+
+        <div class="ticket-action">
+          <label for="qty-{{ aIdx }}-{{ tIdx }}">Qty</label>
+          <input
+            id="qty-{{ aIdx }}-{{ tIdx }}"
+            type="number"
+            min="0"
+            [max]="t.seats || 0"
+            [(ngModel)]="selections[aIdx][tIdx]"
+            (ngModelChange)="onSelectionChange()"
+            name="qty-{{ aIdx }}-{{ tIdx }}"
+          />
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="discount-box">
+    <label>Discount code (optional)</label>
+    <div class="discount-row">
+      <input
+        type="text"
+        placeholder="Enter code"
+        [(ngModel)]="enteredDiscount"
+        name="discountInput"
+      />
+
+      <button type="button" class="use-discount-btn" (click)="useDiscount()">Use</button>
+      <button
+        *ngIf="discountValid"
+        type="button"
+        class="clear-discount-btn"
+        (click)="clearDiscount()"
+      >
+        Clear
+      </button>
+    </div>
+
+    <div class="discount-status">
+      <span *ngIf="discountValid" class="ok"
+        >Applied: {{ appliedDiscountCode }} ({{ discountPercent }}%)</span
+      >
+      <span *ngIf="discountInvalid" class="err">Code not valid</span>
+      <span *ngIf="!enteredDiscount && !discountValid" class="hint"
+        >Enter a code and press Use</span
+      >
+    </div>
+  </div>
+
+  <div class="summary">
+    <div class="summary-line">
+      <span>Tickets selected:</span><span>{{ totalTickets }}</span>
+    </div>
+    <div class="summary-line">
+      <span>Subtotal</span><span>Rp {{ formatNumber(subtotal) }}</span>
+    </div>
+    <div class="summary-line" *ngIf="discountPercent > 0">
+      <span>Discount ({{ discountPercent }}%)</span
+      ><span>- Rp {{ formatNumber(discountAmount) }}</span>
+    </div>
+    <div class="summary-line total">
+      <span>Total</span><span>Rp {{ formatNumber(total) }}</span>
+    </div>
+
+    <button class="confirm-btn" (click)="confirmPurchase()" [disabled]="totalTickets === 0">
+      Confirm Purchase
+    </button>
+
+    <!-- Jika semua tiket sold out -->
+    <button class="waitlist-btn" *ngIf="isSoldOut && totalTickets === 0" (click)="joinWaitlist()">
+      Join Waitlist
+    </button>
+  </div>
+</div>
+
+<ng-template #notFound>
+  <div class="notfound">
+    <p>Event not found.</p>
+    <button (click)="goBack()">Back</button>
+  </div>
+</ng-template>

@@ -1,0 +1,65 @@
+<!-- TOP FIXED HEADER (SAMA DENGAN ORGANIZER) -->
+<div class="top-right-header">
+  <span class="user-info">Logged in as: Admin</span>
+  <button class="logout-btn" (click)="logout()">Logout</button>
+</div>
+
+<div class="admin-wrap">
+  <div class="admin-wrap">
+    <header class="adm-header">
+      <h1>Admin Dashboard</h1>
+      <div class="adm-stats">
+        <div class="stat">
+          <div class="num">{{ totalEvents }}</div>
+          <div class="label">Events</div>
+        </div>
+        <div class="stat">
+          <div class="num">{{ totalTicketsSold }}</div>
+          <div class="label">Tickets Sold</div>
+        </div>
+        <div class="stat">
+          <div class="num">Rp {{ totalRevenue | number : '1.0-0' }}</div>
+          <div class="label">Revenue</div>
+        </div>
+        <div class="stat">
+          <div class="num">{{ overallOccupancy }}%</div>
+          <div class="label">Overall Occupancy</div>
+        </div>
+      </div>
+    </header>
+
+    <main class="adm-body">
+      <section class="left-col">
+        <div class="panel search-panel">
+          <input type="text" placeholder="Search events by title..." [(ngModel)]="searchTitle" />
+        </div>
+
+        <div class="panel event-list-panel">
+          <h3>Events List</h3>
+
+          <div *ngIf="filteredEvents().length > 0; else none">
+            <div class="event-item" *ngFor="let e of filteredEvents(); let i = index">
+              <img [src]="e.image || 'assets/placeholder.jpg'" alt="img" class="thumb" />
+              <div class="meta">
+                <div class="title">{{ e.title }}</div>
+                <div class="sub">Date: {{ e.date }} {{ e.time || '' }}</div>
+                <div class="sub">
+                  Seats: {{ eventTotalSeats(e) }} | Sold: {{ eventTicketsSold(e.id) }} | Occ:
+                  {{ eventOccupancyPercent(e) }}%
+                </div>
+              </div>
+              <div class="actions">
+                <button (click)="goToAnalyticsById(e)" class="btn small">Analytics</button>
+                <button (click)="deleteEvent(i)" class="btn small danger">Delete</button>
+              </div>
+            </div>
+          </div>
+
+          <ng-template #none>
+            <p class="empty">No events created yet.</p>
+          </ng-template>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>

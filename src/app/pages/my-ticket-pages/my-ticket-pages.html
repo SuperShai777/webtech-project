@@ -1,0 +1,41 @@
+<div class="tickets-container">
+
+  <h2 class="page-title">My Tickets</h2>
+
+  <!-- If no tickets -->
+  <div *ngIf="tickets.length === 0" class="empty-box">
+    <p>You have not purchased any tickets yet.</p>
+  </div>
+
+  <!-- Ticket list -->
+  <div *ngFor="let t of tickets" class="ticket-card">
+
+    <div class="left-section">
+      <img [src]="t.eventImage" class="event-img" />
+
+      <div class="ticket-info">
+        <h3 class="event-title">{{ t.eventTitle }}</h3>
+        <p><strong>Booking ID:</strong> {{ t.id }}</p>
+        <p><strong>Purchased:</strong> {{ formatDate(t.date) }}</p>
+
+        <div class="ticket-list">
+          <div *ngFor="let item of t.tickets" class="ticket-row">
+            <span>{{ item.areaName }} - {{ item.ticketName }}</span>
+            <span>x{{ item.qty }}</span>
+          </div>
+        </div>
+
+        <p class="total-price">
+          Total: Rp {{ formatNumber(t.total) }}
+        </p>
+      </div>
+    </div>
+
+    <div class="qr-section">
+      <img [src]="generateQR(t.id)" class="qr-img" />
+      <p class="qr-label">Scan at entry</p>
+    </div>
+
+  </div>
+
+</div>

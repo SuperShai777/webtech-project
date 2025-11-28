@@ -1,0 +1,227 @@
+/* ===== PAGE CONTAINER ===== */
+.create-container {
+  max-width: 960px;
+  margin: 30px auto;
+  background: #ffffff;
+  padding: 25px 30px;
+  border-radius: 12px;
+  box-shadow: 0 5px 18px rgba(0, 0, 0, 0.12);
+  position: relative;
+}
+
+/* ===== BACK BUTTON ===== */
+.create-bar {
+  position: relative;
+  height: 30px;
+  margin-bottom: 20px;
+  margin-left: 30px;
+}
+
+.back-btn {
+  position: absolute;
+  top: -15px;
+  left: -15px;
+  background: #007bff;
+  color: #fff;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.15);
+}
+
+.back-btn:hover {
+  background: #0069d9;
+}
+
+/* ===== TITLES ===== */
+.page-title {
+  font-size: 26px;
+  font-weight: 700;
+  color: #333;
+  margin-bottom: 18px;
+  text-align: center;
+}
+
+label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 6px;
+  margin-top: 12px;
+  color: #333;
+}
+
+/* ===== INPUTS ===== */
+input[type='text'],
+input[type='date'],
+input[type='time'],
+input[type='number'],
+textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #d4d4d4;
+  border-radius: 6px;
+  font-size: 14px;
+  margin-bottom: 10px;
+}
+
+textarea {
+  resize: vertical;
+}
+
+/* ===== ROW / COL ===== */
+.row {
+  display: flex;
+  gap: 15px;
+}
+.col {
+  flex: 1;
+}
+
+/* ===== IMAGE PREVIEW ===== */
+.image-preview {
+  width: 100%;
+  height: 230px;
+  object-fit: cover;
+  margin-top: 10px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+}
+
+/* ===== LOCATION BOX ===== */
+.location-box {
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  background: #f9f9f9;
+  font-size: 14px;
+}
+
+/* ===== AREA BOX ===== */
+.area-box {
+  margin-top: 18px;
+  margin-bottom: 18px;
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid #e6e6e6;
+  background: #fbfbfb;
+}
+
+.area-title {
+  margin: 0 0 10px 0;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.section-sub {
+  margin: 8px 0;
+  font-weight: 600;
+  color: #333;
+}
+
+/* ===== TICKET LIST ===== */
+.ticket-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.ticket-item {
+  display: flex;
+  gap: 10px;
+  padding: 10px;
+  background: #ffffff;
+  border: 1px solid #eee;
+  border-radius: 8px;
+  align-items: center;
+}
+.ticket-name,
+.ticket-price,
+.ticket-seats {
+  flex: 1;
+}
+
+.delete-ticket {
+  background: #dc3545;
+  color: white;
+  border: none;
+  padding: 6px 10px;
+  font-size: 13px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.delete-ticket:hover {
+  background: #c82333;
+}
+
+.add-ticket-btn {
+  padding: 10px 14px;
+  background: #28a745;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  margin-top: 8px;
+  cursor: pointer;
+}
+.add-ticket-btn:hover {
+  background: #218838;
+}
+
+/* ===== DISCOUNT ===== */
+.discount-row {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.add-discount-btn {
+  padding: 10px 14px;
+  background: #007bff;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.add-discount-btn:hover {
+  background: #0069d9;
+}
+.discount-list {
+  list-style: none;
+  padding-left: 0;
+  margin-top: 10px;
+}
+.discount-list li {
+  padding: 8px 10px;
+  background: #f3f3f3;
+  border: 1px solid #ccc;
+  margin-bottom: 6px;
+  border-radius: 6px;
+}
+.delete-discount {
+  float: right;
+  background: #dc3545;
+  border: none;
+  padding: 4px 8px;
+  color: white;
+  border-radius: 4px;
+  cursor: pointer;
+}
+.delete-discount:hover {
+  background: #c82333;
+}
+
+/* ===== SAVE BUTTON ===== */
+.save-btn {
+  width: 100%;
+  padding: 12px;
+  background: #1f8a1f;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 700;
+  margin-top: 20px;
+}
+.save-btn:hover {
+  background: #187218;
+}

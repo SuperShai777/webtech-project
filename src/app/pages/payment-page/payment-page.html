@@ -1,0 +1,172 @@
+<div class="payment-wrapper">
+  <!-- Header with Back Button -->
+  <div class="payment-header">
+    <button class="back-btn" (click)="router.navigate(['/buy-ticket/' + eventId])">← Back</button>
+    <h1>Payment</h1>
+  </div>
+
+  <!-- Success Message -->
+  <div *ngIf="paymentSuccess" class="success-box">
+    <div class="success-icon">✓</div>
+    <h2>Payment Successful!</h2>
+    <p>Your tickets have been confirmed. Redirecting to my tickets...</p>
+  </div>
+
+  <!-- Main Payment Form -->
+  <div *ngIf="!paymentSuccess" class="payment-container">
+    <div class="main-content">
+      <!-- Order Summary -->
+      <div class="summary-box">
+        <h2>Order Summary</h2>
+        <div class="summary-item">
+          <span>Event:</span>
+          <span>{{ ticketData?.eventName }}</span>
+        </div>
+        <div class="summary-item">
+          <span>Ticket Type:</span>
+          <span>{{ ticketData?.ticketType }}</span>
+        </div>
+        <div class="summary-item">
+          <span>Event Date:</span>
+          <span>{{ ticketData?.eventDate }}</span>
+        </div>
+        <div class="summary-item">
+          <span>Quantity:</span>
+          <span>{{ ticketData?.quantity }} tickets</span>
+        </div>
+        <div class="summary-item">
+          <span>Price per ticket:</span>
+          <span>Rp {{ ticketData?.unitPrice?.toLocaleString('id-ID') }}</span>
+        </div>
+        <div class="summary-divider"></div>
+        <div class="summary-item total">
+          <span>Total:</span>
+          <span>Rp {{ ticketData?.totalPrice?.toLocaleString('id-ID') }}</span>
+        </div>
+      </div>
+
+      <!-- Payment Methods -->
+      <div class="payment-methods-box">
+        <h2>Select Payment Method</h2>
+        <div class="methods-list">
+          <div
+            *ngFor="let option of paymentOptions"
+            class="method-item"
+            [class.active]="selectedPayment === option.id"
+            (click)="selectPayment(option.id)"
+          >
+            <input
+              type="radio"
+              [value]="option.id"
+              [(ngModel)]="selectedPayment"
+              class="radio-input"
+            />
+            <div class="method-content">
+              <h3>{{ option.name }}</h3>
+              <p>{{ option.desc }}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Payment Form Fields -->
+      <div class="form-box">
+        <h2>Payment Information</h2>
+
+        <!-- Credit Card Form -->
+        <div *ngIf="selectedPayment === 'cc'" class="form-content">
+          <div class="form-group">
+            <label>Cardholder Name</label>
+            <input type="text" placeholder="Full name" class="form-input" />
+          </div>
+          <div class="form-group">
+            <label>Card Number</label>
+            <input type="text" placeholder="1234 5678 9012 3456" class="form-input" maxlength="19" />
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Expiry Date</label>
+              <input type="text" placeholder="MM/YY" class="form-input" maxlength="5" />
+            </div>
+            <div class="form-group">
+              <label>CVV</label>
+              <input type="text" placeholder="123" class="form-input" maxlength="3" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Debit Card Form -->
+        <div *ngIf="selectedPayment === 'debit'" class="form-content">
+          <div class="form-group">
+            <label>Cardholder Name</label>
+            <input type="text" placeholder="Full name" class="form-input" />
+          </div>
+          <div class="form-group">
+            <label>Debit Card Number</label>
+            <input type="text" placeholder="1234 5678 9012 3456" class="form-input" maxlength="19" />
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Expiry Date</label>
+              <input type="text" placeholder="MM/YY" class="form-input" maxlength="5" />
+            </div>
+            <div class="form-group">
+              <label>CVV</label>
+              <input type="text" placeholder="123" class="form-input" maxlength="3" />
+            </div>
+          </div>
+        </div>
+
+        <!-- E-Wallet Form -->
+        <div *ngIf="selectedPayment === 'ewallet'" class="form-content">
+          <div class="ewallet-options">
+            <label class="ewallet-option">
+              <input type="radio" name="ewallet" />
+              <span>GCash</span>
+            </label>
+            <label class="ewallet-option">
+              <input type="radio" name="ewallet" />
+              <span>OVO</span>
+            </label>
+            <label class="ewallet-option">
+              <input type="radio" name="ewallet" />
+              <span>Dana</span>
+            </label>
+          </div>
+          <div class="form-group">
+            <label>Phone Number</label>
+            <input type="tel" placeholder="+62 8XX XXXX XXXX" class="form-input" />
+          </div>
+        </div>
+
+        <!-- Bank Transfer Form -->
+        <div *ngIf="selectedPayment === 'transfer'" class="form-content">
+          <div class="bank-info">
+            <p><strong>Bank:</strong> BNI</p>
+            <p><strong>Account Number:</strong> 0123456789</p>
+            <p><strong>Account Name:</strong> Event Ticketing</p>
+            <p class="note">Please transfer according to the total amount and use your email as the reference.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Buttons -->
+    <div class="button-group">
+      <button 
+        class="btn btn-cancel"
+        (click)="router.navigate(['/buy-ticket/' + eventId])"
+      >
+        Cancel
+      </button>
+      <button 
+        class="btn btn-pay"
+        (click)="processPayment()"
+        [disabled]="isProcessing"
+      >
+        <span *ngIf="!isProcessing">Pay Rp {{ ticketData?.totalPrice?.toLocaleString('id-ID') }}</span>
+        <span *ngIf="isProcessing">Processing...</span>
+      </button>
+    </div>
+  </div>
+</div>

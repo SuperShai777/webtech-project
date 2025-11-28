@@ -1,0 +1,40 @@
+<!-- TOP FIXED HEADER -->
+<div class="top-right-header">
+  <span class="user-info">Logged in as: Organizer</span>
+  <button class="logout-btn" (click)="logout()">Logout</button>
+</div>
+
+<div class="dashboard-container">
+  <!-- TITLE + CREATE BUTTON -->
+  <div class="title-row">
+    <h2 class="page-title">Organizer Dashboard</h2>
+    <button class="create-btn" routerLink="/create-event">+ Create New Event</button>
+  </div>
+
+  <!-- EVENT LIST -->
+  <div class="event-list" *ngIf="events.length > 0; else noEvents">
+    <div class="event-card" *ngFor="let event of events; let i = index">
+      <img [src]="event.image" class="event-img" />
+
+      <div class="event-info">
+        <h3>{{ event.title }}</h3>
+        <p><strong>Date:</strong> {{ event.date }}</p>
+        <p><strong>Location:</strong> {{ event.location }}</p>
+      </div>
+
+      <div class="event-actions">
+        <button [routerLink]="['/analytics', i]" class="analytics-btn">Analytics</button>
+
+        <!-- ⭐ NEW BUTTON -->
+        <button [routerLink]="['/waitlist', events[i].id]" class="waitlist-btn">Waitlist</button>
+
+        <button [routerLink]="['/edit-event', i]" class="edit-btn">Edit</button>
+        <button (click)="deleteEvent(i)" class="delete-btn">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <ng-template #noEvents>
+    <p class="empty">You have not created any events yet.</p>
+  </ng-template>
+</div>

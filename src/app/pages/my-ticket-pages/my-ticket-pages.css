@@ -1,0 +1,86 @@
+.tickets-container {
+  max-width: 1000px;
+  margin: 30px auto;
+  padding: 10px;
+}
+
+.page-title {
+  font-size: 26px;
+  font-weight: 700;
+  margin-bottom: 20px;
+}
+
+.empty-box {
+  text-align: center;
+  padding: 40px;
+  background: #f3f3f3;
+  border-radius: 10px;
+  font-size: 18px;
+}
+
+.ticket-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: white;
+  padding: 20px;
+  border-radius: 14px;
+  margin-bottom: 18px;
+  box-shadow: 0 5px 16px rgba(0,0,0,0.12);
+}
+
+.left-section {
+  display: flex;
+  gap: 18px;
+  align-items: flex-start;
+}
+
+.event-img {
+  width: 150px;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.ticket-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.event-title {
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.ticket-list {
+  margin-top: 8px;
+}
+
+.ticket-row {
+  display: flex;
+  justify-content: space-between;
+  width: 250px;
+  padding: 4px 0;
+}
+
+.total-price {
+  margin-top: 10px;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.qr-section {
+  text-align: center;
+}
+
+.qr-img {
+  width: 120px;
+  height: 120px;
+}
+
+.qr-label {
+  font-size: 12px;
+  opacity: 0.7;
+  margin-top: 5px;
+}

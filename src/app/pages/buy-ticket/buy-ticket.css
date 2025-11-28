@@ -1,0 +1,230 @@
+.buy-container {
+  max-width: 980px;
+  margin: 30px auto;
+  padding: 18px;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+}
+
+.top-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 12px;
+}
+
+.back-btn {
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: none;
+  background: #48cae4;
+  color: white;
+  cursor: pointer;
+  transition: 0.2s all;
+}
+
+.back-btn:hover {
+  transform: translateY(-4px);
+}
+
+.page-title {
+  margin: 0;
+  font-size: 20px;
+}
+
+.event-summary {
+  display: flex;
+  gap: 16px;
+  margin-top: 8px;
+  margin-bottom: 18px;
+}
+
+.event-thumb {
+  width: 280px;
+  height: 160px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.event-meta {
+  flex: 1;
+}
+
+.area-card {
+  border: 1px solid #eee;
+  padding: 12px;
+  border-radius: 10px;
+  margin-bottom: 12px;
+  background: #fbfbfb;
+}
+
+.area-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.area-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.area-available {
+  font-size: 13px;
+  color: #555;
+}
+
+.ticket-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 8px;
+  border-radius: 8px;
+  background: #fff;
+  margin-bottom: 8px;
+  border: 1px solid #f0f0f0;
+}
+
+.ticket-info {
+  flex: 1;
+}
+
+.ticket-name {
+  font-weight: 700;
+}
+.ticket-price {
+  color: #333;
+  margin-top: 4px;
+}
+.ticket-remaining {
+  color: #666;
+  font-size: 13px;
+  margin-top: 4px;
+}
+
+.ticket-action {
+  width: 120px;
+  text-align: center;
+}
+
+.ticket-action input[type='number'] {
+  width: 100%;
+  padding: 8px;
+  border-radius: 6px;
+  border: 1px solid #ddd;
+}
+
+.discount-box {
+  margin-top: 14px;
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px dashed #e0e0e0;
+  background: #fafafa;
+}
+
+.discount-row {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+  align-items: center;
+}
+
+.discount-row input {
+  flex: 1;
+  padding: 8px;
+  border-radius: 6px;
+  border: 1px solid #ddd;
+}
+
+.use-discount-btn,
+.clear-discount-btn {
+  padding: 8px 12px;
+  border-radius: 6px;
+  background: #48cae4;
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+
+.clear-discount-btn {
+  background: #6c757d;
+}
+
+.discount-status .ok {
+  color: #2f9e44;
+  font-weight: 700;
+}
+.discount-status .err {
+  color: #c82333;
+  font-weight: 700;
+}
+
+.summary {
+  margin-top: 18px;
+  padding: 14px;
+  border-radius: 10px;
+  background: #f7fbfb;
+  border: 1px solid #edf7f7;
+}
+
+.summary-line {
+  display: flex;
+  justify-content: space-between;
+  padding: 6px 0;
+  font-weight: 600;
+}
+
+.summary-line.total {
+  font-size: 18px;
+  margin-top: 6px;
+}
+
+.confirm-btn {
+  width: 100%;
+  padding: 12px;
+  margin-top: 12px;
+  background: #48cae4;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: 0.3s all;
+}
+
+.confirm-btn:hover:not(:disabled) {
+  background: #3ba9c7;
+  transform: translateY(-2px);
+}
+
+.confirm-btn:disabled {
+  background: #b0b0b0;
+  color: #707070;
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+.notfound {
+  padding: 30px;
+  text-align: center;
+}
+
+.waitlist-btn {
+  width: 100%;
+  padding: 12px;
+  margin-top: 12px;
+  background: #ff9800;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.waitlist-btn:hover {
+  background: #e68900;
+}

@@ -1,0 +1,68 @@
+<div class="edit-bar">
+  <button class="back-btn" (click)="goBack()">← Back</button>
+</div>
+
+<div class="edit-container">
+
+  <h2 class="page-title">Edit Event</h2>
+
+  <form>
+
+    <!-- EVENT TITLE -->
+    <label>Event Title</label>
+    <input type="text" [(ngModel)]="event.title" name="title">
+
+    <!-- DESCRIPTION -->
+    <label>Description</label>
+    <textarea rows="4" [(ngModel)]="event.description" name="description"></textarea>
+
+    <!-- IMAGE (READONLY) -->
+    <label>Event Poster (read-only)</label>
+    <input type="text" [(ngModel)]="event.image" readonly name="image">
+    <img *ngIf="event.image" [src]="event.image" class="image-preview">
+
+    <!-- LOCATION (readonly) -->
+    <label>Location</label>
+    <div class="location-box">{{ event.location }}</div>
+
+    <!-- AREAS -->
+    <h3 class="section-title">Seating & Ticket Management</h3>
+
+    <div class="area-box" *ngFor="let area of event.areas; let a = index">
+      <h4 class="area-title">{{ area.name }}</h4>
+
+      <label>Max Seats ({{ area.name }})</label>
+      <input type="number" [(ngModel)]="event.areas[a].maxSeats" name="maxSeats{{a}}">
+
+      <div class="ticket-list">
+        <div class="ticket-item" *ngFor="let t of area.tickets; let i = index">
+
+          <input type="text"
+                 [(ngModel)]="event.areas[a].tickets[i].name"
+                 name="name_{{a}}_{{i}}"
+                 placeholder="Category name">
+
+          <input type="number"
+                 [(ngModel)]="event.areas[a].tickets[i].price"
+                 name="price_{{a}}_{{i}}"
+                 placeholder="Price">
+
+          <input type="number"
+                 [(ngModel)]="event.areas[a].tickets[i].seats"
+                 name="seats_{{a}}_{{i}}"
+                 placeholder="Seats">
+
+          <button type="button" class="delete-ticket" (click)="removeTicket(a, i)">X</button>
+        </div>
+      </div>
+
+      <button type="button" class="add-ticket-btn" (click)="addTicket(a)">+ Add Ticket Category</button>
+    </div>
+
+    <!-- NOTE: discounts and date/time are intentionally removed per assignment scope -->
+
+    <button type="button" class="save-btn" (click)="saveEvent()">Save Changes</button>
+
+  </form>
+
+</div>
